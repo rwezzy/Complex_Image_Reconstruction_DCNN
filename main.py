@@ -39,7 +39,6 @@ from src.networks.dcnn_model import OptimizedComplexCNN
 # plt.show()
 
 
-
 MAT_PATH = r"C:\Users\danny\OneDrive\Documents\Research with Dr. Liu\.mat\matlab_depth1021.mat"
 WAVELENGTH_UM =0.455 #because blue light (~450nm) has a short wavelength compared to
                     # red or green so it can resolve smaller details. imaging standard.
@@ -122,7 +121,7 @@ if __name__ == "__main__":
     CNN_model = OptimizedComplexCNN().to(device)
     optimizer = torch.optim.Adam(CNN_model.parameters(), lr=0.001)
 
-    # converting to tensors
+
     blurred_torch = torch.from_numpy(experimental_blurred).to(torch.complex64).unsqueeze(0).unsqueeze(0).to(device)
     target_torch = torch.from_numpy(target_sharp).to(torch.complex64).unsqueeze(0).unsqueeze(0).to(device)
 

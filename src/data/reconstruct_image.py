@@ -4,7 +4,7 @@ import numpy as np
 # def reconstruct_complex_image_at_depth(data_cube, depth_index):
 #     """
 #     Reconstruct complex image at a specific depth (0-8)
-#     This is the EXPERIMENTAL BLURRED DATA from the real system
+#     This is the EXPERIMENTALLY BLURRED DATA from the real system
 #     """
 #     N_window = 128
 #     N_x, N_y = 4, 62
@@ -47,7 +47,7 @@ def create_training_target(blurred_experimental, psf):
     Y_fft = fft2(blurred_experimental)
     H_fft = fft2(psf_shifted)
 
-    noise_power = 0.01
+    noise_power = 0.075
     H_conj = np.conj(H_fft)
     wiener_filter = H_conj / (np.abs(H_fft) ** 2 + noise_power)
 
@@ -55,6 +55,7 @@ def create_training_target(blurred_experimental, psf):
     estimated_sharp = ifft2(X_estimate_fft)
 
     return estimated_sharp
+
 
 def reconstruct_complex_image_at_depth(data_input):
     """
@@ -76,3 +77,5 @@ def reconstruct_complex_image_at_depth(data_input):
     data_3d_plane_fd_shift = np.roll(data_3d_plane_fd, shift=(-N_y, -N_x), axis=(0,1))
     im_complex=ifft2(data_3d_plane_fd_shift)
     return im_complex
+
+
